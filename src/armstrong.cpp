@@ -1,40 +1,43 @@
 ﻿#include<iostream>
 using namespace std;
 
-int amstrong() {
-    int num, original, remainder, sum = 0,digits = 0, temp = num;
+bool isArmstrong(int n){
+    int copy = n;
+    int copy2 = n; 
+    int sum = 0;
+    int digitCount = 0;
 
-    cout << "Enter a number: ";
-    cin >> num;
+    do{
+        copy /= 10;
+        digitCount++;
+    }while (copy != 0);
 
-    original = num;
-    
-    while (temp > 0) {
-        digits++;
-        temp = temp / 10;
-    }
-
-    while (num > 0) {
-        remainder = num % 10;
+    while(copy2 != 0){ //246
+        int digit = copy2 % 10;
         int power = 1;
-        for (int k = 0; k < digits; k++) {
-            power *= remainder;
+        for(int i=0; i<digitCount;i++){
+            power *= digit;
         }
         sum += power;
-        num = num / 10;
-    }
-
-    if (sum == original) {
-        cout <<"an Armstrong number";
-    } else {
-        cout <<"not an Armstrong number";
+        copy2 /= 10;
     }
     
-    return 0;
+    return n == sum;
 }
 
 int main() {
-    amstrong();
-    return 0;
-}
 
+    int n;
+
+    cout << "Enter any positive number: ";
+    cin >> n;
+
+    if(isArmstrong(n)){
+        cout << "number is armstrong number";
+    }else{
+        cout << "number is not armstrong number";
+    }
+
+    return 0;
+
+}
