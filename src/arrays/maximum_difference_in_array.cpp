@@ -1,34 +1,49 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
 #include<climits>
 using namespace std;
 
-void maximum_differnce() {
-
-    int arr[]={3,4,5,6,8,4,3,5,6,7,9};
-    int size = sizeof(arr)/sizeof(arr[0]);
+int maximum_difference(int arr[], int size) {
 
     int smaller = INT_MAX;
     int largest = INT_MIN;
 
-    for(int i=0;i<size;i++){
-        if(arr[i]<smaller){
-            smaller=arr[i];
+    for(int i=0; i<size; i++) {
+
+        if(arr[i] < smaller) {
+            smaller = arr[i];
         }
 
-        if(arr[i]>largest){
-            largest=arr[i];
+        if(arr[i] > largest) {
+            largest = arr[i];
         }
+
     }
 
-    int max_differnce = largest - smaller;
-    cout<<"maximum difference:"<<max_differnce;
+    int max_difference = largest - smaller;
 
+    return max_difference;
 }
 
 int main() {
-    maximum_differnce();
+
+    int arr[99];
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1 || n > 99) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Maximum difference: " << maximum_difference(arr, n);
+
     return 0;
 }
-

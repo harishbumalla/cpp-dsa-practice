@@ -1,24 +1,47 @@
 #include<iostream>
 #include<climits>
+#include<algorithm>
 using namespace std;
-                   
-int main() {
 
-    int arr[] ={2, -1, 3, -5, 4, 6};
-    int size = sizeof(arr)/sizeof(arr[0]);
+int maxSubarraySum(int arr[], int size) {
 
-    int CurArr=0;
-    int MaxArr=INT_MIN;
+    int CurArr = 0;
+    int MaxArr = INT_MIN;
 
-    for(int i=0;i<size;i++){
-        CurArr+=arr[i];
-        MaxArr = max(MaxArr,CurArr);
+    for(int i=0; i<size; i++) {
 
-        if(CurArr<0){
-            CurArr =0;
+        CurArr += arr[i];
+        MaxArr = max(MaxArr, CurArr);
+
+        if(CurArr < 0) {
+            CurArr = 0;
         }
+
     }
 
-    cout<<"maximum subarray sum:"<<MaxArr;
+    return MaxArr;
+}
 
+int main() {
+
+    int arr[99];
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1 || n > 99) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Maximum subarray sum: " << maxSubarraySum(arr, n);
+
+    return 0;
 }

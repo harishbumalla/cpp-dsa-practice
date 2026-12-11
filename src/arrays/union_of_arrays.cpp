@@ -1,40 +1,65 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
+#include<vector>
+#include<algorithm>
 using namespace std;
 
-int union_arr() {
-    vector<int> arr = {2,3,3,4,5,6};
-    vector<int> arr0 = {7,8,8,9};
-    vector<int> uni = {};
+void union_arr(vector<int>& arr, vector<int>& arr0) {
 
-    int i = 0;
-    int j = 0;
+    vector<int> uni;
 
-    for(i=0;i<arr.size();i++){
+    for(int i=0; i<arr.size(); i++) {
         uni.push_back(arr[i]);
     }
 
-    for(j=0;j<arr0.size();j++){
+    for(int j=0; j<arr0.size(); j++) {
         uni.push_back(arr0[j]);
     }
 
-    sort(uni.begin(),uni.end());
+    sort(uni.begin(), uni.end());
 
-    for(int i=0;i<uni.size();i++){
-        if( i == 0 || uni[i] != uni[i-1]){
-            cout<<uni[i]<<" ";
+    cout << "Union: ";
+
+    for(int i=0; i<uni.size(); i++) {
+
+        if(i == 0 || uni[i] != uni[i - 1]) {
+            cout << uni[i] << " ";
         }
 
     }
-    
-    return 0;
 
 }
 
 int main() {
-    union_arr();
+
+    int n, m;
+
+    cout << "Enter size of first array: ";
+    cin >> n;
+
+    cout << "Enter size of second array: ";
+    cin >> m;
+
+    if(n < 1 || m < 1) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    vector<int> arr(n);
+    vector<int> arr0(m);
+
+    cout << "Enter first array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter second array elements: ";
+
+    for(int i=0; i<m; i++) {
+        cin >> arr0[i];
+    }
+
+    union_arr(arr, arr0);
+
     return 0;
 }
-

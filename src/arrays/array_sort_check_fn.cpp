@@ -1,31 +1,47 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
 using namespace std;
 
-void array_sort_check() {
+void arraySortCheck(int arr[], int n) {
 
-    int arr[] = {2,3,4,5,6,0,7,8,9};
-    int size = sizeof(arr)/sizeof(arr[0]);
     bool sorted = true;
 
-    for(int i=0;i<size-1;i++){
-        if(arr[i]>arr[i+1]){
+    for(int i=0; i<n-1; i++) {
+
+        if(arr[i] > arr[i + 1]) {
             sorted = false;
+            break;
         }
+
     }
 
-    if(sorted == true){
-        cout<<"The array is sorted";
-    }else{
-        cout<<"The array is not sorted";
+    if(sorted == true) {
+        cout << "The array is sorted";
+    } else {
+        cout << "The array is not sorted";
     }
 
 }
 
 int main() {
-    array_sort_check();
+
+    int arr[99];
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1 || n > 99) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    arraySortCheck(arr, n);
+
     return 0;
 }
-

@@ -1,26 +1,55 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
+#include<vector>
+#include<algorithm>
 using namespace std;
 
 int maxArea(vector<int>& height) {
-    int n = height.size();
-    int lp =0,rp = n- 1,width = 1, h = 1, curr_area = INT_MAX, max_area = INT_MIN;
 
-    while(lp<rp){
-         width = rp - lp;
-         h = min(height[lp],height[rp]);
-         curr_area = width * h;
-         max_area = max(curr_area,max_area);
-         height[lp] < height[rp] ? lp++ : rp--;
+    int lp = 0;
+    int rp = height.size() - 1;
+    int max_area = 0;
+
+    while(lp < rp) {
+
+        int width = rp - lp;
+        int h = min(height[lp], height[rp]);
+
+        int curr_area = width * h;
+
+        max_area = max(max_area, curr_area);
+
+        if(height[lp] < height[rp]) {
+            lp++;
+        } else {
+            rp--;
         }
-        return max_area;
+
     }
 
-int main() {
-    vector<int> height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
-    cout << maxArea(height) << endl;
-    return 0;
+    return max_area;
 }
 
+int main() {
+
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 2) {
+        cout << "Enter at least 2 elements";
+        return 0;
+    }
+
+    vector<int> height(n);
+
+    cout << "Enter heights: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> height[i];
+    }
+
+    cout << "Maximum area: " << maxArea(height);
+
+    return 0;
+}

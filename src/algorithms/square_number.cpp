@@ -1,15 +1,17 @@
 #include<iostream>
 using namespace std;
 
-void square(int n){
-    int s = n * n ;
-    cout<<s;
+int square(int n) {
+    return n * n;
 }
 
 int main() {
     int n;
 
+    cout << "Enter a number: ";
     cin >> n;
-    square(n);
+
+    cout << "Square: " << square(n);
+
     return 0;
 }

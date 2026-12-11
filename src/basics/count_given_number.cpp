@@ -1,23 +1,44 @@
-#include<iostream>
+﻿#include<iostream>
 using namespace std;
-                   
-int main() {
 
-    int nums,count;
-    count =0;
-    int arr[]={3,3,5,5,7,4,3,2,6,7};
-    int size = sizeof(arr)/sizeof(arr[0]);
+int count_given_number(int arr[], int size, int nums) {
 
-    cout<<"Enter any number";
-    cin>>nums;
+    int count = 0;
 
-    for(int i=0;i<size;i++){
-        if(nums==arr[i]){
+    for(int i=0; i<size; i++) {
+
+        if(nums == arr[i]) {
             count++;
         }
+
     }
 
-        cout<<count;
-    
+    return count;
+}
 
+int main() {
+
+    int arr[99];
+    int n, nums;
+
+    cout<<"Enter number of elements: ";
+    cin>>n;
+
+    if(n < 1 || n > 99) {
+        cout<<"Invalid array size";
+        return 0;
+    }
+
+    cout<<"Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin>>arr[i];
+    }
+
+    cout<<"Enter number to count: ";
+    cin>>nums;
+
+    cout<<"Frequency: "<<count_given_number(arr, n, nums);
+
+    return 0;
 }

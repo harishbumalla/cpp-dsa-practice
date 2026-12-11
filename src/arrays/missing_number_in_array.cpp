@@ -1,32 +1,42 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
 using namespace std;
 
-int miss_number() {
-
-    int arr[] = {2, 3, 4, 5, 6, 7, 8, 9};
-    int size = sizeof(arr) / sizeof(arr[0]);
+int miss_number(int arr[], int size) {
 
     int arr_sum = 0;
 
     int n = size + 1;
     int og_sum = n * (n + 1) / 2;
 
-    for (int i = 0; i < size; i++) {
+    for(int i=0; i<size; i++) {
         arr_sum += arr[i];
     }
 
     int missing_number = og_sum - arr_sum;
 
-    cout << "Missing number: " << missing_number;
-
-    return 0;
+    return missing_number;
 }
 
 int main() {
-    miss_number();
+
+    int arr[99];
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1 || n > 99) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Missing number: " << miss_number(arr, n);
+
     return 0;
 }
-

@@ -2,6 +2,7 @@
 using namespace std;
 
 class Person{
+
     protected:
     string name;
     int age;
@@ -29,7 +30,7 @@ class Person{
 };
 
 class Employee : public Person{
-    private:
+    protected:
     int EmployeeId;
     int salary;
 
@@ -56,7 +57,7 @@ class Employee : public Person{
 };
 
 class Manager : public Employee{
-    private:
+    
     string department;
     int TeamSize;
 

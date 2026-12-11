@@ -5,17 +5,22 @@ class Employee {
 private:
     int empId;
     string name;
-    float salary;   // basic salary
+    float salary;   
 
 public:
     void getData() {
+
         cout << "Enter employee ID: ";
         cin >> empId;
+
         cin.ignore();   
+
         cout << "Enter name: ";
         getline(cin, name);
+
         cout << "Enter basic salary: ";
         cin >> salary;
+
     }
 
     float calculateGross() {
@@ -45,5 +50,7 @@ int main() {
         cout << "Employee" << i + 1 << " " << endl;
         e[i].display();
     }
+
+    return 0;
 
 }

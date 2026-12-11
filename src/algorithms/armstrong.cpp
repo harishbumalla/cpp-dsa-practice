@@ -3,7 +3,6 @@ using namespace std;
 
 bool isArmstrong(int n){
     int copy = n;
-    int copy2 = n; 
     int sum = 0;
     int digitCount = 0;
 
@@ -12,14 +11,16 @@ bool isArmstrong(int n){
         digitCount++;
     }while (copy != 0);
 
-    while(copy2 != 0){ //246
-        int digit = copy2 % 10;
+    copy = n;
+
+    while(copy != 0){ //246
+        int digit = copy % 10;
         int power = 1;
         for(int i=0; i<digitCount;i++){
             power *= digit;
         }
         sum += power;
-        copy2 /= 10;
+        copy /= 10;
     }
     
     return n == sum;

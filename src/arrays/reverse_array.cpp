@@ -1,29 +1,44 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
 using namespace std;
 
-void reverse_arr() {
+void reverse_arr(int arr[], int n) {
 
-    int arr[] = {2,3,4,5,6,7,8,9,0};
-    int n = sizeof(arr)/sizeof(arr[0]);
-
-    for(int i=0;i<n/2;i++){
+    for(int i=0; i<n/2; i++) {
 
         int temp = arr[i];
-        arr[i] = arr[n-i-1];
-        arr[n-i-1]=temp;
-        
+        arr[i] = arr[n - i - 1];
+        arr[n - i - 1] = temp;
+
     }
 
-    for(int i=0;i<n;i++){
-        cout<<arr[i]<<" ";
-    }
 }
 
 int main() {
-    reverse_arr();
+
+    int arr[99];
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1 || n > 99) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    reverse_arr(arr, n);
+
+    cout << "Reversed array: ";
+
+    for(int i=0; i<n; i++) {
+        cout << arr[i] << " ";
+    }
+
     return 0;
 }
-

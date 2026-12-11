@@ -2,9 +2,10 @@
 using namespace std;
  
 class Distance {
-private:
     int feet, inches;
+
 public:
+
     void accept() {
         cout << "Enter feet and inches: ";
         cin >> feet >> inches;

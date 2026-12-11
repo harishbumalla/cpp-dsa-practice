@@ -1,32 +1,36 @@
 ﻿#include<iostream>
 using namespace std;
 
-void isPrime(int n){
+bool isPrime(int n){
 
     int count  = 0;
-    if(n<2){
-        cout<<"Non Prime number";
-        return;
+    if(n < 2){
+        return false;
     }
 
-    for(int i = 2;i*i<= n;i++){
-        if(n%i==0){
+    for(int i=2; i*i <= n; i++){
+        if(n % i==0){
             count++;
-            break;
+            return false;
         }
     }
-
-    if(count>0){
-        cout<<"Non Prime number";
-    }
-    else{
-        cout<<"prime number";
-    
-    }
+    return true;
 }
 
 int main() {
-    isPrime(7);
+    
+    int n;
+
+    cout << "Enter any number: ";
+    cin >> n;
+
+    if(isPrime(n)){
+        cout<< n << " is a Prime number";
+    }
+    else{
+        cout<< n << " is not a prime number";
+    }
+
     return 0;
 }
 

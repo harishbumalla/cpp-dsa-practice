@@ -3,9 +3,9 @@ using namespace std;
 
 class Student{
     private:
+
     string name;
-    int rollNo;
-    int age;
+    int rollNo, age;
 
     public:
 

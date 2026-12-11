@@ -1,41 +1,68 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
+#include<vector>
 using namespace std;
 
-int intersection_array() {
+void intersection_array(vector<int>& arr0, vector<int>& arr2) {
 
-vector<int> arr0 = {2,3,4,5,6,7,8,9};
-vector<int> arr2 = {6,7,8,9};
+    int n = arr0.size();
+    int m = arr2.size();
 
-int size = arr2.size();
+    int i = 0;
+    int j = 0;
 
-int i = 0;
-int j = 0;
+    cout << "Intersection: ";
 
-while(i<arr0.size() && j<arr2.size()){
-    if(arr0[i]<arr2[j]){
-        i++;
+    while(i < n && j < m) {
+
+        if(arr0[i] < arr2[j]) {
+            i++;
+        }
+
+        else if(arr0[i] > arr2[j]) {
+            j++;
+        }
+
+        else {
+            cout << arr0[i] << " ";
+            i++;
+            j++;
+        }
+
     }
-
-    else if(arr0[i]>arr2[j]){
-        j++;
-    }
-
-    else if(arr0[i] == arr2[j]){
-        cout << arr2[j]<<",";
-        i++;
-        j++;
-    }
-}
-
-return 0;
 
 }
 
 int main() {
-    intersection_array();
+
+    int n, m;
+
+    cout << "Enter size of first array: ";
+    cin >> n;
+
+    cout << "Enter size of second array: ";
+    cin >> m;
+
+    if(n < 1 || m < 1) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    vector<int> arr0(n);
+    vector<int> arr2(m);
+
+    cout << "Enter first array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr0[i];
+    }
+
+    cout << "Enter second array elements: ";
+
+    for(int i=0; i<m; i++) {
+        cin >> arr2[i];
+    }
+
+    intersection_array(arr0, arr2);
+
     return 0;
 }
-

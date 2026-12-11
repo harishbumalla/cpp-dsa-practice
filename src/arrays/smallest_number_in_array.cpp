@@ -1,28 +1,42 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
 #include<climits>
 using namespace std;
 
-void smallest_number_arr() {
+int smallest_number_arr(int arr[], int size) {
 
-    int arr[]={3,5,6,3,2,6,7};
-    int size = sizeof(arr)/sizeof(arr[0]);
     int small = INT_MAX;
-    int second_smaller = INT_MAX;
 
-    for(int i =0;i<size;i++){
-        if(arr[i]<small){
+    for(int i=0; i<size; i++) {
+
+        if(arr[i] < small) {
             small = arr[i];
         }
 
     }
 
-    cout<<small;
+    return small;
 }
 
 int main() {
-    smallest_number_arr();
+
+    int arr[99];
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1 || n > 99) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Smallest element: " << smallest_number_arr(arr, n);
+
     return 0;
 }
-

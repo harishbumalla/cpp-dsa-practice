@@ -1,55 +1,56 @@
 #include<iostream>
+#include<string>
 using namespace std;
-                   
+
 int main() {
 
-    int vowel=0,consonant=0,digit=0,space=0,specialCharacter=0;
-    char input[100];
+    int vowel = 0, consonant = 0;
+    int digit = 0;
+    int space = 0;
+    int specialCharacter = 0;
+    string input;
 
-    cout << "Enter any string:";
-    cin.getline(input,100);
+    cout<<"Enter any string: ";
+    getline(cin, input);
 
-    for(int i=0;input[i] != '\0';i++){
+    for(int i=0; input[i] != '\0'; i++) {
+
         char c = input[i];
-        bool counted = false;
 
-        if(c >= 'A' && c <= 'Z'){
+        if(c >= 'A' && c <= 'Z') {
             c = c + 32;
         }
 
-        if(c >= 'a' && c <= 'z'){
-            if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u'){
+        if(c >= 'a' && c <= 'z') {
+
+            if(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
                 vowel++;
-                counted = true;
             }
-            else{
+            else {
                 consonant++;
-                counted = true;
             }
+
         }
 
-        else if(c >= '0' && c <= '9'){
+        else if(c >= '0' && c <= '9') {
             digit++;
-            counted = true;
         }
 
-        else if(c == ' '){
+        else if(c == ' ') {
             space++;
-            counted = true;
         }
 
-        else if(counted == false){
+        else {
             specialCharacter++;
         }
 
     }
 
-cout << "Vowels:" << vowel << endl;
-cout << "consontants:" << consonant <<endl;
-cout << "digits:"<< digit <<endl;
-cout << "space:" << space <<endl;
-cout << "special character:" << specialCharacter << endl;
+    cout<<"Vowels: "<<vowel<<endl;
+    cout<<"Consonants: "<<consonant<<endl;
+    cout<<"Digits: "<<digit<<endl;
+    cout<<"Spaces: "<<space<<endl;
+    cout<<"Special characters: "<<specialCharacter<<endl;
 
-return 0;
-
+    return 0;
 }

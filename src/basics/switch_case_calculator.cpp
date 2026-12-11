@@ -1,41 +1,51 @@
 #include<iostream>
 using namespace std;
-
+                   
 int main() {
-    int a, b;
-    char op;
 
-    cout << "Enter any 2 numbers: ";
+    int choose;
+    int a, b;
+
+    cout << "Enter any two number";
     cin >> a >> b;
 
-    cout << "Enter any operator: ";
-    cin >> op;
+    cout << "choice any number:" << endl;
+    cout << "1. addition" << endl;
+    cout << "2. subtractition" << endl;
+    cout << "3. multiplication" << endl;
+    cout << "4. division " << endl;
 
-    switch (op) {
-    case '+':
-        cout << a + b;
-        break;
+    cin >> choose;
 
-    case '-':
-        cout << a - b;
+    cout << endl;
+
+    switch (choose)
+    {
+    case 1:
+        cout << "a + b" << a +b;
         break;
     
-    case '*':
-        cout << a * b;
+    case 2:
+        cout << "a - b" << a-b;
         break;
 
-    case '/':
+    case 3:
+        cout << "a * b" << a * b;
+        break;
+
+    case 4:
         if (b == 0) {
-            cout << "Division by zero";
+            cout << "Division by zero is not allowed" << endl;
         } else {
-            cout << a / b;
+            cout << "a / b = " << a / b << endl;
         }
         break;
-
+    
     default:
-        cout << "Invalid operator";
+        cout <<"invaid choose";
         break;
     }
 
     return 0;
+
 }

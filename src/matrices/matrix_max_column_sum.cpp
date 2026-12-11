@@ -1,16 +1,20 @@
 ﻿#include<iostream>
 #include<climits>
-#include<vector>
+#include<algorithm>
 using namespace std;
 
-int maxColumnSum(int matrix[][3], int rows, int cols) {
+int maxColumnSum(int matrix[][100], int rows, int cols) {
+
     int maxSum = INT_MIN;
 
-    for (int i = 0; i < cols; i++) {
+    for(int i=0; i<cols; i++) {
+
         int colSum = 0;
-        for (int j = 0; j < rows; j++) {
+
+        for(int j=0; j<rows; j++) {
             colSum += matrix[j][i];
         }
+
         maxSum = max(maxSum, colSum);
     }
 
@@ -18,8 +22,27 @@ int maxColumnSum(int matrix[][3], int rows, int cols) {
 }
 
 int main() {
-    int matrix[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
-    cout << maxColumnSum(matrix, 3, 3) << endl;
+
+    int matrix[100][100];
+    int rows, cols;
+
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    if(rows < 1 || rows > 100 || cols < 1 || cols > 100) {
+        cout << "Invalid matrix size";
+        return 0;
+    }
+
+    cout << "Enter matrix elements: ";
+
+    for(int i=0; i<rows; i++) {
+        for(int j=0; j<cols; j++) {
+            cin >> matrix[i][j];
+        }
+    }
+
+    cout << "Maximum column sum: " << maxColumnSum(matrix, rows, cols) << endl;
+
     return 0;
 }
-

@@ -1,40 +1,52 @@
 ﻿#include<iostream>
-#include <vector>
-#include <algorithm>
-#include<climits>
+#include<vector>
 using namespace std;
 
 int majorityElement(vector<int>& nums) {
-       int n = nums.size();
 
-        int element = 0;
-        int count = 0;
+    int n = nums.size();
 
-        for(int i = 0; i < n ; i++){
+    int element = 0;
+    int count = 0;
 
-            if(count == 0){
-                element = nums[i];
-            }
+    for(int i=0; i<n; i++) {
 
-            if(element == nums[i]){
-                count++;
-            }
-
-            if(nums[i] != element){
-                count --;
-            }
-
-            if(count > n/2){
-                return nums[i];
-            }
-        
+        if(count == 0) {
+            element = nums[i];
         }
-        return element;
+
+        if(element == nums[i]) {
+            count++;
+        } else {
+            count--;
+        }
+
     }
 
-int main() {
-    vector<int> nums = {2, 2, 1, 1, 1, 2, 2};
-    cout << majorityElement(nums) << endl;
-    return 0;
+    return element;
 }
 
+int main() {
+
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if(n < 1) {
+        cout << "Invalid array size";
+        return 0;
+    }
+
+    vector<int> nums(n);
+
+    cout << "Enter array elements: ";
+
+    for(int i=0; i<n; i++) {
+        cin >> nums[i];
+    }
+
+    cout << "Majority element: " << majorityElement(nums) << endl;
+
+    return 0;
+}
